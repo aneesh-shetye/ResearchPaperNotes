@@ -1,6 +1,6 @@
 # Sparse Autoencoders Find Highly Interpretable Features in Language Models
 
-**Authors:** Hoagy Cunningham, Aidan Ewart, Logan Riggs, Robert Huben, Lee Sharkey · **Venue / Year:** ICLR 2024 · **Link:** [arXiv:2309.08600](https://arxiv.org/abs/2309.08600)
+**Authors:** Hoagy Cunningham, Aidan Ewart, Logan Riggs, Robert Huben, Lee Sharkey (author list as on arXiv; the ICLR 2024 proceedings list "Logan Smith" and a different order) · **Venue / Year:** ICLR 2024 · **Link:** [arXiv:2309.08600](https://arxiv.org/abs/2309.08600)
 **Theme:** Observability at inference: layer-wise read-outs, internal-state signals and exploiting the bottleneck at inference · **Tags:** `sparse-autoencoder` `dictionary-learning` `superposition` `monosemanticity` `activation-patching` `Pythia`
 
 ## TL;DR

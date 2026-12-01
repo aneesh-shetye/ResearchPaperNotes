@@ -10,7 +10,7 @@ A very small number of hidden-state activations in LLMs are huge, up to about 10
 Massive activations are an architecture-level phenomenon that **dominates the geometry of the residual stream** at inference. Any layer-wise read-out, probe, MI estimate or covariance-based signal (e.g. INSIDE's EigenScore) can be skewed by a few coordinates with enormous norm. For the seed-paper programme (Voita et al., 2019), this matters methodologically. Canonical-correlation or clustering-based MI estimates across layers need to account for these dimensions, or their "information" curves partly reflect a constant bias channel rather than token information.
 
 ## Problem & setup
-Models: many LLM families (LLaMA-2 7B/13B/70B, Mixtral, Falcon, MPT, Phi-2, GPT-2, OPT, and others) and also vision transformers (CLIP/DINOv2 ViTs, with and without registers). Analyses at inference on generic text: where massive activations appear (layer, token, dimension), what intervening on them does, and how they relate to attention.
+Models: many open LLM families (e.g. LLaMA-2 at several sizes, Mixtral, Phi-2, GPT-2 and others) and also vision transformers (CLIP/DINOv2 ViTs, with and without registers). Analyses at inference on generic text: where massive activations appear (layer, token, dimension), what intervening on them does, and how they relate to attention.
 
 ## Method
 Identify activations in the residual stream $h_\ell \in \mathbb{R}^{T\times d}$ whose magnitude exceeds a large absolute threshold and is far above the layer median. Track them across layers, positions and inputs. Interventions:
