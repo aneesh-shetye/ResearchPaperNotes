@@ -9,6 +9,7 @@ Initiative to read research papers at [IvLabs](http://www.ivlabs.in/). For inter
 To read research paper notes made by IvLabs members, please click on the following topic links.
 * [Deep Learning](deep_learning)
 * [Dynamics and Controls](dynamics_controls)
+* [Information Bottleneck (Transformers → LLMs)](information_bottleneck)
 * [Localization](localization)
 * [Math Concepts](math)
 * [Natural Language Processing](natural_language_processing)

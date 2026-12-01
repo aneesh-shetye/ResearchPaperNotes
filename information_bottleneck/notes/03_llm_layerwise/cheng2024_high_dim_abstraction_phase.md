@@ -50,3 +50,13 @@ $$P(\mu) \propto \frac{(\mu^{d}-1)^{k-1}}{\mu^{d(2k-1)+1}}\quad\Rightarrow\quad 
 - Does the location of the peak shift with the downstream task (syntactic vs. semantic vs. factual)?
 - Does instruction tuning / RLHF move or sharpen the abstraction phase?
 - Can onset-of-peak be used as an early-training diagnostic of eventual model quality?
+
+## Training-dynamics view (merged from Theme 4)
+- **Fitting → compression?** Over *depth*: ID first **expands** (abstraction phase), then **contracts** towards the output, consistent with the prediction-oriented later layers in Voita's LM profile. Over *training*: the peak **forms** (fitting of abstract structure) and then stabilises. A late-training compression of the peak is not reported.
+- **Tension with "compression valley":** Skean et al. (2025) find *lower* prompt entropy (more compression) mid-depth. The two metrics measure different things: ID is estimated across a *dataset* of token representations, while prompt entropy is the spectrum *within a prompt*. Middle layers can share information across tokens within a context (low within-prompt entropy) while spreading inputs over a high-dimensional abstract manifold (high cross-input ID).
+- **Training-time metrics:** the ID profile over checkpoints.
+
+
+### Training-time experiment ideas
+- Do the ID peak and the entropy valley form at the same training step? Does either line up with the induction-head or syntactic-attention transitions?
+- **Experiment (Pythia / OLMo):** For Pythia-410M/1.4B/6.9B and OLMo-1B/7B, compute GRIDE ID and prompt entropy per layer at every early log-spaced checkpoint and every 4k steps until convergence, on 5k Pile / Dolma sequences plus a shuffled control. Fit a change-point model to the "peak onset layer" over time and test (a) whether onset moves earlier in depth as training proceeds, (b) whether the onset step scales with model size, and (c) whether onset and the entropy valley form together. That would connect geometric complexity and IB-style compression in one figure.

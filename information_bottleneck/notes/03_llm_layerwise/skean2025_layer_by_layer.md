@@ -53,3 +53,14 @@ $$S_\alpha(Z_\ell) = \frac{1}{1-\alpha}\log\sum_{i}\left(\frac{\lambda_i}{\opera
 - Turn prompt-entropy into an explicit IB objective: estimate $I(X;Z_\ell)$ and $I(Z_\ell;Y)$ with the same matrix-based estimator per task.
 - Does the optimal layer move deeper for generative/reasoning tasks than for classification/retrieval?
 - Can layer-wise entropy be monitored online during pre-training to detect representation collapse?
+
+## Training-dynamics view (merged from Theme 4)
+- **Fitting → compression observed?** Yes, at the representation level in a real LLM: intermediate layers **compress more and more over training** (falling matrix entropy). The paper does not separately chart an early "fitting" increase in entropy for intermediate layers; it highlights the steady compression trend.
+- **Where is the bottleneck?** In **middle layers**, not the last layer. This sharpens Voita's LM picture: the final layers re-expand towards the next-token prediction space, so the tightest bottleneck is in the middle.
+- **Objective dependence:** the difference between autoregressive and MLM models mirrors the seed paper's LM vs. MLM contrast.
+- **Training-time metrics:** prompt and dataset entropy, curvature and invariance metrics per layer per checkpoint.
+
+
+### Training-time experiment ideas
+- Does the compression valley form gradually or in a step, and does any step line up with the induction-head bump?
+- **Experiment (Pythia):** Using the authors' `information_flow` code, compute prompt entropy ($\alpha=1$) per layer on 1k Pile prompts for Pythia-70M to 2.8B at *all* early log-spaced checkpoints plus every 2k steps up to 30k, then every 10k. Detect change points in the entropy of each layer and test whether the valley's first change point lines up with the induction-head bump (prefix-matching score), and whether its depth scales with model size at fixed tokens seen.
